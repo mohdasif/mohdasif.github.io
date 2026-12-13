@@ -287,6 +287,7 @@ body {
 </div>
 
 
+
 <!-- ==============================
      PHOTOS GALLERY
 ============================== -->
@@ -294,92 +295,28 @@ body {
 <main class="photos-container">
 
     <header class="photos-header">
-
         <h1></h1>
-
     </header>
 
-
-    <div class="photos-grid">
-
-        <!-- Photo 1 -->
-
-        <a href="https://images.mohdasif.com/photos/1.jpg"
-           target="_blank"
-           rel="noopener">
-
-            <img
-                src="https://images.mohdasif.com/photos/1.jpg"
-                alt="Asif Photo 1"
-                loading="lazy">
-
-        </a>
-
-
-        <!-- Photo 2 -->
-
-        <a href="https://images.mohdasif.com/photos/3.JPG"
-           target="_blank"
-           rel="noopener">
-
-            <img
-                src="https://images.mohdasif.com/photos/3.JPG"
-                alt="Asif Photo 2"
-                loading="lazy">
-
-        </a>
-
-        <!-- Photo 3 -->
-
-        <a href="https://images.mohdasif.com/gym/4.JPG"
-           target="_blank"
-           rel="noopener">
-
-            <img
-                src="https://images.mohdasif.com/gym/4.JPG"
-                alt="Asif Photo 2"
-                loading="lazy">
-
-        </a>
-
-                <!-- Photo 4 -->
-
-        <a href="https://images.mohdasif.com/gym/7.JPG"
-           target="_blank"
-           rel="noopener">
-
-            <img
-                src="https://images.mohdasif.com/gym/7.JPG"
-                alt="Asif Photo 2"
-                loading="lazy">
-
-        </a>
-
-                        <!-- Photo 5 -->
-
-        <a href="https://images.mohdasif.com/gym/8.JPG"
-           target="_blank"
-           rel="noopener">
-
-            <img
-                src="https://images.mohdasif.com/gym/8.JPG"
-                alt="Asif Photo 2"
-                loading="lazy">
-
-        </a>
-        <!-- Add More Photos Below -->
-
-        <!--
-        <a href="IMAGE-URL" target="_blank" rel="noopener">
-            <img src="IMAGE-URL"
-                 alt="Asif Photo"
-                 loading="lazy">
-        </a>
-        -->
-
-    </div>
+    <div class="photos-grid" id="photos-grid"></div>
 
 </main>
+
+<script>
+const photos = [
+    "https://images.mohdasif.com/photos/1.jpg",
+    "https://images.mohdasif.com/photos/3.JPG",
+    "https://images.mohdasif.com/gym/4.JPG",
+    "https://images.mohdasif.com/gym/7.JPG",
+    "https://images.mohdasif.com/gym/8.JPG"
+];
+
+document.getElementById("photos-grid").innerHTML = photos.map(link => `
+    <a href="${link}" target="_blank" rel="noopener">
+        <img src="${link}" alt="Asif Photo" loading="lazy">
+    </a>
+`).join("");
+</script>
 
 </body>
 </html>
