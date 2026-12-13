@@ -10,6 +10,7 @@
     <!-- Font Awesome -->
     <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
     <link rel="icon" href="https://imgur.com/yMpZ3pQ.png">
 
     <style>
@@ -18,11 +19,8 @@
    NAVIGATION
 ============================== */
 
-/* ==============================
-   NAVIGATION
-============================== */
-
 /* Desktop Navigation */
+
 #desktop-navigation {
     display: flex;
     justify-content: center;
@@ -39,11 +37,13 @@
 }
 
 /* Mobile Navigation */
+
 #mobile-navigation {
     display: none;
 }
 
 @media (max-width: 768px) {
+
     #desktop-navigation {
         display: none;
     }
@@ -73,6 +73,7 @@
     width: calc(100% - 40px);
     max-width: 1200px;
     margin: 35px auto;
+    margin-top: 0 !important;
     padding: 25px;
     box-sizing: border-box;
     background: #fff;
@@ -105,9 +106,6 @@
    IMAGE GRID
 ============================== */
 
-
-/* IMAGE GRID */
-
 .photos-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -127,9 +125,6 @@
     border-radius: 16px;
     background: #f3f3f3;
 }
-.photos-container {
-    margin-top: 0 !important;
-}
 
 /* Full Image - No Cropping */
 
@@ -147,7 +142,6 @@
 .photos-grid a:hover img {
     transform: scale(1.02);
 }
-
 
 /* ==============================
    TABLET VIEW
@@ -171,8 +165,6 @@
     #desktop-navigation {
         display: none;
     }
-
-    /* Keep Mobile Navigation */
 
     #mobile-navigation {
         display: flex;
@@ -218,7 +210,6 @@
         object-fit: contain;
         border-radius: 14px;
     }
-
 }
 
 /* ==============================
@@ -236,6 +227,129 @@ body {
     font-family: Arial, sans-serif;
 }
 
+/* ==============================
+   IMAGE POPUP
+============================== */
+
+#image-popup {
+    display: none;
+    position: fixed;
+    z-index: 99999;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    touch-action: pan-y;
+}
+
+/* Popup Image */
+
+#popup-image {
+    max-width: 95%;
+    max-height: 90%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    transition: opacity 0.2s ease;
+}
+
+/* Close Button */
+
+#close-popup {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    color: white;
+    font-size: 40px;
+    font-weight: 300;
+    cursor: pointer;
+    z-index: 100002;
+    line-height: 1;
+}
+
+/* ==============================
+   SLIDER ARROWS
+============================== */
+
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    border: none;
+    font-size: 25px;
+    padding: 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 100001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+}
+
+.slider-arrow:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+#prev-image {
+    left: 20px;
+}
+
+#next-image {
+    right: 20px;
+}
+
+/* Image Counter */
+
+#image-counter {
+    position: absolute;
+    bottom: 20px;
+    color: white;
+    font-size: 14px;
+    z-index: 100001;
+}
+
+/* ==============================
+   MOBILE POPUP
+============================== */
+
+@media (max-width: 600px) {
+
+    #popup-image {
+        max-width: 100%;
+        max-height: 85%;
+    }
+
+    #close-popup {
+        top: 10px;
+        right: 18px;
+        font-size: 36px;
+    }
+
+    .slider-arrow {
+        font-size: 20px;
+        padding: 10px;
+    }
+
+    #prev-image {
+        left: 8px;
+    }
+
+    #next-image {
+        right: 8px;
+    }
+
+    #image-counter {
+        bottom: 15px;
+    }
+}
+
     </style>
 </head>
 
@@ -245,14 +359,14 @@ body {
      DESKTOP NAVIGATION
 ============================== -->
 
-    <!-- Desktop Navigation -->
-    <div id="desktop-navigation">
-        <a href="https://mohdasif.com">Home</a>
-        <a href="/about">About</a>
-        <a href="/photos">Photos</a> 
-        <a href="https://www.youtube.com/@mohdasif">Videos</a>
-    </div>
+<div id="desktop-navigation">
 
+    <a href="https://mohdasif.com">Home</a>
+    <a href="/about">About</a>
+    <a href="/photos">Photos</a>
+    <a href="https://www.youtube.com/@mohdasif">Videos</a>
+
+</div>
 
 <!-- ==============================
      MOBILE NAVIGATION
@@ -287,8 +401,6 @@ body {
 
 </div>
 
-
-
 <!-- ==============================
      PHOTOS GALLERY
 ============================== -->
@@ -303,7 +415,34 @@ body {
 
 </main>
 
+<!-- ==============================
+     IMAGE POPUP SLIDER
+============================== -->
+
+<div id="image-popup">
+
+    <span id="close-popup">&times;</span>
+
+    <button id="prev-image" class="slider-arrow"
+    aria-label="Previous image">&#10094;</button>
+
+    <img id="popup-image" src="" alt="Asif Photo">
+
+    <button id="next-image" class="slider-arrow"
+    aria-label="Next image">&#10095;</button>
+
+    <div id="image-counter"></div>
+
+</div>
+
+<!-- ==============================
+     JAVASCRIPT
+============================== -->
+
 <script>
+
+/* IMAGE LIST */
+
 const photos = [
     "https://images.mohdasif.com/photos/1.jpg",
     "https://images.mohdasif.com/photos/3.JPG",
@@ -312,11 +451,188 @@ const photos = [
     "https://images.mohdasif.com/gym/8.JPG"
 ];
 
-document.getElementById("photos-grid").innerHTML = photos.map(link => `
-    <a href="${link}" target="_blank" rel="noopener">
+/* ELEMENTS */
+
+const grid = document.getElementById("photos-grid");
+const popup = document.getElementById("image-popup");
+const popupImage = document.getElementById("popup-image");
+const closePopup = document.getElementById("close-popup");
+const nextButton = document.getElementById("next-image");
+const prevButton = document.getElementById("prev-image");
+const counter = document.getElementById("image-counter");
+
+let currentIndex = 0;
+
+/* ==============================
+   GENERATE GALLERY
+============================== */
+
+grid.innerHTML = photos.map((link, index) => `
+    <a href="${link}" class="photo-link" data-index="${index}">
         <img src="${link}" alt="Asif Photo" loading="lazy">
     </a>
 `).join("");
+
+/* ==============================
+   SHOW IMAGE
+============================== */
+
+function showImage() {
+
+    popupImage.style.opacity = "0";
+
+    popupImage.onload = function() {
+        popupImage.style.opacity = "1";
+    };
+
+    popupImage.src = photos[currentIndex];
+
+    counter.textContent =
+        (currentIndex + 1) + " / " + photos.length;
+
+}
+
+/* ==============================
+   OPEN POPUP
+============================== */
+
+grid.addEventListener("click", function(e) {
+
+    const link = e.target.closest(".photo-link");
+
+    if (!link) return;
+
+    e.preventDefault();
+
+    currentIndex = Number(link.dataset.index);
+
+    showImage();
+
+    popup.style.display = "flex";
+
+    document.body.style.overflow = "hidden";
+
+});
+
+/* ==============================
+   NEXT IMAGE
+============================== */
+
+function nextImage() {
+
+    currentIndex = (currentIndex + 1) % photos.length;
+
+    showImage();
+
+}
+
+/* ==============================
+   PREVIOUS IMAGE
+============================== */
+
+function prevImage() {
+
+    currentIndex =
+        (currentIndex - 1 + photos.length) % photos.length;
+
+    showImage();
+
+}
+
+/* BUTTON EVENTS */
+
+nextButton.addEventListener("click", function(e) {
+    e.stopPropagation();
+    nextImage();
+});
+
+prevButton.addEventListener("click", function(e) {
+    e.stopPropagation();
+    prevImage();
+});
+
+/* ==============================
+   CLOSE POPUP
+============================== */
+
+function closeImagePopup() {
+
+    popup.style.display = "none";
+
+    popupImage.src = "";
+
+    document.body.style.overflow = "";
+
+}
+
+closePopup.addEventListener("click", closeImagePopup);
+
+/* CLOSE OUTSIDE IMAGE */
+
+popup.addEventListener("click", function(e) {
+
+    if (e.target === popup) {
+        closeImagePopup();
+    }
+
+});
+
+/* ==============================
+   KEYBOARD NAVIGATION
+============================== */
+
+document.addEventListener("keydown", function(e) {
+
+    if (popup.style.display !== "flex") return;
+
+    if (e.key === "ArrowRight") {
+        nextImage();
+    }
+
+    if (e.key === "ArrowLeft") {
+        prevImage();
+    }
+
+    if (e.key === "Escape") {
+        closeImagePopup();
+    }
+
+});
+
+/* ==============================
+   MOBILE SWIPE
+============================== */
+
+let touchStartX = 0;
+let touchStartY = 0;
+
+popupImage.addEventListener("touchstart", function(e) {
+
+    touchStartX = e.changedTouches[0].screenX;
+    touchStartY = e.changedTouches[0].screenY;
+
+}, { passive: true });
+
+popupImage.addEventListener("touchend", function(e) {
+
+    const touchEndX = e.changedTouches[0].screenX;
+    const touchEndY = e.changedTouches[0].screenY;
+
+    const diffX = touchStartX - touchEndX;
+    const diffY = touchStartY - touchEndY;
+
+    if (Math.abs(diffX) > 50 && Math.abs(diffX) > Math.abs(diffY)) {
+
+        if (diffX > 0) {
+            nextImage();
+        } else {
+            prevImage();
+        }
+
+    }
+
+}, { passive: true });
+
 </script>
 
 </body>
