@@ -448,23 +448,44 @@ body {
     font-family: Arial, sans-serif;
 }
 
+/* Thin-style for all icons: black by default, grey on hover */
+.house-thin-style,
+.feather-thin-style,
+.camera-thin-style,
+.play-thin-style,
+.comment-thin-style {
+  color: transparent;
+  -webkit-text-stroke: 0.8px #000; /* black outline by default */
+  font-size: 24px;
+  opacity: 1;
+  transition: all 0.3s ease;
+}
+
+.house-thin-style:hover,
+.feather-thin-style:hover,
+.camera-thin-style:hover,
+.play-thin-style:hover,
+.comment-thin-style {
+    color: transparent;
+    -webkit-text-stroke: 0.8px #000;
+}
     </style>
 </head>
 
 <body>
 
-
 <!-- ==============================
      DESKTOP NAVIGATION
 ============================== -->
 
-    <!-- Desktop Navigation -->
-    <div id="desktop-navigation">
-        <a href="https://mohdasif.com">Home</a>
-        <a href="/about">About</a>
-        <a href="/photos">Photos</a> 
-        <a href="https://www.youtube.com/@mohdasif">Videos</a>
-    </div>
+<div id="desktop-navigation">
+
+    <a href="https://mohdasif.com">Home</a>
+    <a href="/about">About</a>
+    <a href="/photos">Photos</a>
+    <a href="https://www.youtube.com/@mohdasif/shorts">Videos</a>
+
+</div>
 
 
 <!-- ==============================
@@ -472,32 +493,11 @@ body {
 ============================== -->
 
 <div id="mobile-navigation">
-
-    <a href="https://mohdasif.com">
-        <i class="fa-solid fa-house"
-        style="font-size:18px;color:#000;"></i>
-    </a>
-
-    <a href="/about">
-        <i class="fa-solid fa-feather"
-        style="font-size:18px;color:#007E8F;"></i>
-    </a>
-
-    <a href="/photos">
-        <i class="fa-solid fa-camera"
-        style="font-size:18px;color:#1ABC9C;"></i>
-    </a>
-
-    <a href="https://www.youtube.com/@mohdasif">
-        <i class="fa-brands fa-youtube"
-        style="font-size:18px;color:#FF0000;"></i>
-    </a>
-
-    <a href="https://telegram.me/mohdasif">
-        <i class="fa-regular fa-comment-dots"
-        style="font-size:18px;"></i>
-    </a>
-
+    <a href="https://mohdasif.com"><i class="fa-solid fa-house house-thin-style" style="font-size:18px;color:#000;"></i></a>
+    <a href="/about"><i class="fa-solid fa-feather" style="font-size:18px;color:#007E8F;"></i></a>
+    <a href="/photos"><i class="fa-solid fa-camera camera-thin-style" style="font-size:18px;"></i></a>
+    <a href="https://www.youtube.com/@mohdasif"><i class="fa-brands fa-youtube" style="font-size:18px;color:#FF0000;"></i></a>
+    <a href="https://telegram.me/mohdasif"><i class="fa-solid fa-comment-dots comment-thin-style" style="font-size:18px;"></i></a>
 </div>
 
 <div class="content-container" style="background-color: #fff; padding: 12px 15px; border-radius: 8px; margin: 5px 0;">
